@@ -1,0 +1,19 @@
+{
+  "loader": "month1/train.py",
+  "loader_sha256": "07370a39fad9b94aeb8b2c120553b62703a59140b6d011e7c49c58868623fb83",
+  "train_and_validation_character_counts": [
+    132678,
+    14742
+  ],
+  "vocabulary_size": 53,
+  "source_sha256": "e4635115be5a605e58f449f82824e15182a7000c3677876c33fc44118defef78",
+  "roundtrip_sha256": "e4635115be5a605e58f449f82824e15182a7000c3677876c33fc44118defef78",
+  "identical_bytes": true,
+  "atom_records": 1216,
+  "hetatm_records": 44,
+  "sites_before": 1260,
+  "sites_after": 1260,
+  "missing_sites": 0,
+  "extra_sites": 0,
+  "changed_coordinates": 0
+}

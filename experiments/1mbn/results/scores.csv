@@ -1,0 +1,5 @@
+sample,parse_ok,matched_ca,target_residues,coverage,lddt_ca,reference_pairs,present_pairs,identity_mismatches,outer_fence_removed,parser_issues,first_issue
+original,True,153,153,1.000000,1.000000,3394,3394,0,False,0,
+rotated,True,153,153,1.000000,1.000000,3394,3394,0,False,0,
+shuffled,True,153,153,1.000000,0.117413,3394,3394,0,False,0,
+model,False,0,153,0.000000,NA,3394,NA,0,False,13,line 1: unexpected record or prose

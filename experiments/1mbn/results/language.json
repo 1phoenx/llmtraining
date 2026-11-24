@@ -1,0 +1,38 @@
+{
+  "corpus": "Tiny Shakespeare; excerpt from the month1 validation split",
+  "corpus_source": "https://raw.githubusercontent.com/karpathy/char-rnn/master/data/tinyshakespeare/input.txt",
+  "whole_corpus_sha256": "86c4e6aa9db7c042ec79f339dcb96d42b0075e16b8fc2e86bf0ca57e2dc565ed",
+  "slice_zero_based_half_open_in_decoded_characters": [
+    1003854,
+    1020238
+  ],
+  "validation_file_sha256": "4f72d77e1b878e552da47f1526bea7082c2f46dbf6730f4b132c4861b45dabff",
+  "weights_sha256": "96c415656d377afbff962f6cdb2394ab092ccbcbaab4b82525bc4ca800fe8a49",
+  "runtime": "llama.cpp b12676 llama-perplexity",
+  "ctx_tokens": 512,
+  "chunks": 4,
+  "evaluated_target_tokens": 1020,
+  "training_tokens_this_run": 0,
+  "mean_nll_nats_per_token": 3.989024,
+  "perplexity": 54.0022,
+  "cumulative_mean_nll_by_chunk": [
+    3.664912,
+    4.034378,
+    4.078103,
+    3.989024
+  ],
+  "settings": [
+    "--offline",
+    "--ctx-size",
+    "512",
+    "--chunks",
+    "4",
+    "--batch-size",
+    "512",
+    "--ubatch-size",
+    "512",
+    "--no-warmup",
+    "--ppl-output-type",
+    "1"
+  ]
+}

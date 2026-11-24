@@ -1,0 +1,41 @@
+{
+  "model": "deepseek-r1:7b (DeepSeek-R1-Distill-Qwen-7B, Q4_K_M)",
+  "weights_sha256": "96c415656d377afbff962f6cdb2394ab092ccbcbaab4b82525bc4ca800fe8a49",
+  "llama_cpp_release": "b12676",
+  "llama_cpp_macos_arm64_archive_sha256": "a222d1ba06a3f0215fa7d22f372af6ba74c5b4cfca5f6b2aa6974c7b63017b59",
+  "platform": "Apple M3, 16 GiB unified memory",
+  "server_flags": [
+    "--offline",
+    "--host",
+    "127.0.0.1",
+    "--ctx-size",
+    "12288",
+    "--parallel",
+    "1",
+    "--reasoning",
+    "off",
+    "--reasoning-budget",
+    "0",
+    "--no-webui"
+  ],
+  "tool_calls": 0,
+  "attempt": 1,
+  "started_utc": "2026-11-24T17:09:42.478632+00:00",
+  "finished_utc": "2026-11-24T17:10:12.764006+00:00",
+  "finish_reason": "stop",
+  "response_id": "chatcmpl-CiiYRgsl9p5ADtmHZxSeso4v1a7J73m9",
+  "usage": {
+    "completion_tokens": 511,
+    "prompt_tokens": 180,
+    "total_tokens": 691,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "system_fingerprint": "b12676-d35dc4d9e",
+  "request_sha256": "cc4f80302b3362a0d2b5095b4406f3d9ec8a760fe6d41919dd923b5e49f169d0",
+  "answer_sha256": "9c54036f94d708c79173cd2259be0fa493e911ca61a980ba55f8f4fb9fa680cb",
+  "answer_field": "choices[0].message.content",
+  "answer_bytes": 844,
+  "separate_reasoning_field_present": false
+}

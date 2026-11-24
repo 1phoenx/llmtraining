@@ -1,0 +1,36 @@
+{
+  "gemmi_version": "0.7.5",
+  "numpy_version": "2.5.5",
+  "mmcif_sha256": "91c8a5754c748c7cc1c1508ee92bc1df4c332be2383c8ae93fd084292ec8722e",
+  "reference_ca_match_across_formats": 153,
+  "reference_pairs": 3394,
+  "controls": {
+    "original": {
+      "passing_pairs_by_threshold": [
+        3394,
+        3394,
+        3394,
+        3394
+      ],
+      "lddt_ca": 1.0
+    },
+    "rotated": {
+      "passing_pairs_by_threshold": [
+        3394,
+        3394,
+        3394,
+        3394
+      ],
+      "lddt_ca": 1.0
+    },
+    "shuffled": {
+      "passing_pairs_by_threshold": [
+        109,
+        236,
+        435,
+        814
+      ],
+      "lddt_ca": 0.11741308190925162
+    }
+  }
+}

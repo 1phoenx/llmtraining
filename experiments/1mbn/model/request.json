@@ -1,0 +1,14 @@
+{
+  "model": "deepseek-r1-7b-local",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Given only the amino-acid sequence below, predict the 3D backbone of this single chain. Return a PDB file with one C-alpha ATOM record per residue, in sequence order, chain A and residue numbers 1 through 153. Use standard three-letter residue names and PDB fixed-width columns for x, y and z in angstroms. End with END. Return the file contents directly, without commentary or Markdown.\n\nVLSEGEWQLVLHVWAKVEADVAGHGQDILIRLFKSHPETLEKFDRFKHLKTEAEMKASEDLKKHGVTVLTALGAILKKKGHHEAELKPLAQSHATKHKIPIKYLEFISEAIIHVLHSRHPGDFGADAQGAMNKALELFRKDIAAKYKELGYQG"
+    }
+  ],
+  "temperature": 0,
+  "seed": 20261125,
+  "max_tokens": 9216,
+  "stream": false,
+  "tools": []
+}
