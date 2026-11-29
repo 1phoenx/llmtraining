@@ -1,0 +1,11 @@
+[00:29:28] START budget 4000000000 tokens/arm, bf16
+[00:29:28] PRETRAIN mixed
+[01:51:28] PRETRAIN protein
+[03:12:48] PRETRAIN text (control, half budget)
+[03:52:47] FINETUNE mixed backbone
+[03:58:46] FINETUNE protein backbone
+[04:04:45] FINETUNE frozen ESM-2
+[04:10:31] FINETUNE shuffled-target control
+[04:16:33] EVAL all arms
+[04:17:34] COLLECT results
+[04:17:34] DONE

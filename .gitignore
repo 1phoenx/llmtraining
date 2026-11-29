@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+month1/data/
+month1/runs/*/model.pt
+
+# foldgpu experiment: never commit datasets, weights, checkpoints
+experiments/foldgpu/data/
+experiments/foldgpu/**/*.pt
+experiments/foldgpu/**/ckpt/
+experiments/foldgpu/**/*.parquet
+experiments/foldgpu/**/*.pkl

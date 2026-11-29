@@ -1,0 +1,28 @@
+{
+  "reference": "/Users/phoenix/Documents/Codex/2026-11-23/notion-plugin-notion-openai-curated-remote/work/llmtraining/experiments/1mbn/data/reference.pdb",
+  "residues": 153,
+  "controls": {
+    "identity": {
+      "lddt_1": 1.0,
+      "lddt_all": 1.0,
+      "tm": 1.0
+    },
+    "rotated": {
+      "lddt_1": 1.0,
+      "lddt_all": 1.0,
+      "tm": 1.0
+    },
+    "shuffled": {
+      "lddt_1": 0.05215085444902769,
+      "lddt_all": 0.10238656452563347,
+      "tm": 0.1001308720790233
+    },
+    "constant_centroid": {
+      "lddt_1": 0.0,
+      "lddt_all": 0.011269888037713612,
+      "tm": 0.11478104844626685
+    }
+  },
+  "problems": [],
+  "passed": true
+}

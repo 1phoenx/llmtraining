@@ -1,0 +1,23 @@
+{
+  "cath": "/root/autodl-tmp/data/cath/chain_set_map.pkl",
+  "splits": "/root/autodl-tmp/data/cath/chain_set_splits.json",
+  "esm_weights": "/root/autodl-tmp/data/esm/esm2_8M_pytorch_model.bin",
+  "backbone": "scratch:/root/autodl-tmp/runs/pre_mixed/ckpt/latest.pt",
+  "out": "/root/autodl-tmp/runs/ft_mixed",
+  "seq_len": 256,
+  "batch": 8,
+  "epochs": 6,
+  "lr": 0.0005,
+  "seed": 42,
+  "shuffle_targets": false,
+  "freeze_backbone": false,
+  "eval_limit": 80,
+  "max_minutes": 12.0,
+  "domains": {
+    "train": 3047,
+    "val": 134,
+    "test": 207
+  },
+  "backbone_kind": "scratch",
+  "params_head": 3377943
+}

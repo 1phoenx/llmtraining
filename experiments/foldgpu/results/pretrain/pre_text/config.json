@@ -1,0 +1,22 @@
+{
+  "proteins": "/root/autodl-tmp/data/bloyal",
+  "text": "/root/autodl-tmp/data/tinystories.txt",
+  "mix": "text",
+  "out": "/root/autodl-tmp/runs/pre_text",
+  "tokens": 2000000000.0,
+  "seq_len": 256,
+  "batch": 256,
+  "lr": 0.001,
+  "weight_decay": 0.01,
+  "seed": 42,
+  "max_steps": 200000,
+  "save_min": 8,
+  "time_budget_min": 0,
+  "amp": "bf16",
+  "params": 7474531,
+  "per_step": 65536,
+  "planned_steps": 30518,
+  "device": "cuda",
+  "protein_count": 995768,
+  "vocab": 291
+}
