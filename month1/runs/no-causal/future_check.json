@@ -1,0 +1,15 @@
+{
+  "checkpoint": "runs/no-causal/model.pt",
+  "causal": false,
+  "eval_batch_shape": [
+    16,
+    64
+  ],
+  "mean_loss_positions_0_to_62": 0.017956847324967384,
+  "mean_loss_position_63": 2.933016300201416,
+  "argmax_equals_next_input_positions_0_to_62": 1.0,
+  "future_change_position": 40,
+  "max_logit_change_before_that_position": 10.977262496948242,
+  "max_logit_change_at_or_after_that_position": 6.639369964599609,
+  "earlier_positions_affected_by_future_change": true
+}
