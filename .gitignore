@@ -9,3 +9,9 @@ experiments/foldgpu/**/*.pt
 experiments/foldgpu/**/ckpt/
 experiments/foldgpu/**/*.parquet
 experiments/foldgpu/**/*.pkl
+
+# month1 byte-level model: checkpoints and dataset are local-only
+month1/results/*/model.pt
+month1/experiment/*/model.pt
+month1/code/data/
+.DS_Store

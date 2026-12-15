@@ -1,0 +1,7 @@
+{
+  "checkpoint": "/Users/phoenix/Desktop/aischoolllm/llmtraining/month1/experiment/lr-8e-5/model.pt",
+  "causal": true,
+  "vocab_size": 256,
+  "train_loss": 2.258310024554913,
+  "val_loss": 2.2919353002789378
+}

@@ -1,0 +1,7 @@
+{
+  "checkpoint": "../experiment/baseline/model.pt",
+  "causal": true,
+  "vocab_size": 256,
+  "train_loss": 1.6497521308752208,
+  "val_loss": 1.8203890389409558
+}

@@ -1,0 +1,25 @@
+=== [1/5] baseline (600 steps, lr 8e-4, causal)
+step   50  train 3.4240  val 3.4555
+step  100  train 2.6030  val 2.6106
+step  150  train 2.4994  val 2.5040
+step  200  train 2.4662  val 2.4777
+step  250  train 2.4323  val 2.4449
+step  300  train 2.4141  val 2.4282
+step  350  train 2.3950  val 2.4145
+step  400  train 2.3616  val 2.3880
+step  450  train 2.3530  val 2.3777
+step  500  train 2.3311  val 2.3563
+step  550  train 2.3204  val 2.3496
+step  600  train 2.3132  val 2.3412
+=== [2/5] lower-lr (600 steps, lr 8e-5, causal)
+step   50  train 4.8485  val 4.8605
+step  100  train 4.2039  val 4.2207
+step  150  train 3.6523  val 3.6713
+step  200  train 3.2913  val 3.3099
+step  250  train 3.0599  val 3.0752
+step  300  train 2.9065  val 2.9157
+step  350  train 2.7949  val 2.7996
+step  400  train 2.7099  val 2.7145
+step  450  train 2.6535  val 2.6539
+step  500  train 2.6058  val 2.6075
+step  550  train 2.5770  val 2.5742
