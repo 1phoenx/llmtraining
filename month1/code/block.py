@@ -15,7 +15,7 @@ class TransformerBlock(nn.Module):
     """
 
     def __init__(self, width=WIDTH, heads=HEADS, ffn=FFN_WIDTH,
-                 dropout=DROPOUT, bias=BIAS):
+                dropout=DROPOUT, bias=BIAS):
         super().__init__()
         self.attention = CausalSelfAttention(width, heads, dropout, bias)
         self.mlp = MLP(width, ffn, bias, dropout)

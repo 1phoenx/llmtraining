@@ -83,6 +83,7 @@ def is_protein(ids, position):
     raise ValueError("no domain marker before this position")
 
 
+
 if __name__ == "__main__":
     seq = "MSTNPKPQRKTLV"
     ids = encode_protein(seq)

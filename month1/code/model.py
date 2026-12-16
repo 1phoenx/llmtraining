@@ -21,7 +21,7 @@ class LanguageModel(nn.Module):
     """Predict the next byte id from a sequence of byte ids.
 
     Flow:
-      ids [batch, length]
+    ids [batch, length]
         -> InputEmbedding                  [batch, length, width]
         -> LAYERS x TransformerBlock       [batch, length, width]
         -> LayerNorm                       [batch, length, width]
@@ -29,8 +29,8 @@ class LanguageModel(nn.Module):
     """
 
     def __init__(self, vocab_size, causal=True, width=WIDTH, layers=LAYERS,
-                 heads=HEADS, context=CONTEXT, ffn=FFN_WIDTH,
-                 dropout=DROPOUT, bias=BIAS, tie_weights=TIE_WEIGHTS):
+                heads=HEADS, context=CONTEXT, ffn=FFN_WIDTH,
+                dropout=DROPOUT, bias=BIAS, tie_weights=TIE_WEIGHTS):
         super().__init__()
         self.causal = causal
         self.embedding = InputEmbedding(vocab_size, width, context, dropout)

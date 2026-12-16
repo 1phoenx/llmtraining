@@ -3,7 +3,7 @@
 
 ## 基线模型
 
-使用本次新训练的字节级模型，而不是 `month1/runs/baseline`：
+使用本次字节级模型：
 
 - 目录：`month1/runs/byte-scaling-2500`
 - tokenizer：byte，vocab 256
