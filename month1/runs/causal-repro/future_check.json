@@ -1,0 +1,15 @@
+{
+  "checkpoint": "runs/causal-repro/model.pt",
+  "causal": true,
+  "eval_batch_shape": [
+    16,
+    64
+  ],
+  "mean_loss_positions_0_to_62": 2.469057559967041,
+  "mean_loss_position_63": 2.0620200634002686,
+  "argmax_equals_next_input_positions_0_to_62": 0.2867063581943512,
+  "future_change_position": 40,
+  "max_logit_change_before_that_position": 0.0,
+  "max_logit_change_at_or_after_that_position": 9.594572067260742,
+  "earlier_positions_affected_by_future_change": false
+}
