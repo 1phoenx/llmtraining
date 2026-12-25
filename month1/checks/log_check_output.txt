@@ -1,0 +1,40 @@
+=== month1 学习率实验：train 与 val ===
+每个运行 51 个记录点（step 0 起每 50 步）。train − val 为负表示训练损失更低。
+
+lr-8e-5: 记录点 51，train < val 的点数 47/51，train > val 的点数 4
+  step 550: train 2.5770  val 2.5742  train−val 0.0028
+  step 600: train 2.5485  val 2.5462  train−val 0.0024
+  step 650: train 2.5268  val 2.5266  train−val 0.0003
+  step 700: train 2.5126  val 2.5120  train−val 0.0007
+  第 2500 步: train 2.2583  val 2.2919  train−val -0.0336
+
+lr-4e-4: 记录点 51，train < val 的点数 51/51，train > val 的点数 0
+  第 2500 步: train 1.8105  val 1.9460  train−val -0.1356
+
+baseline: 记录点 51，train < val 的点数 51/51，train > val 的点数 0
+  第 2500 步: train 1.6498  val 1.8204  train−val -0.1706
+
+lr-1.6e-3: 记录点 51，train < val 的点数 51/51，train > val 的点数 0
+  第 2500 步: train 1.5677  val 1.7534  train−val -0.1858
+
+第 2500 步 train − val 范围: -0.1858 到 -0.0336
+报告里括号中的 −0.034 到 −0.186 与上式四舍五入一致；负号表示 train 低于 val。
+
+=== foldgpu 预训练预算 ===
+PREREG.md 计划：A2/P2 蛋白 token 各 1.0e10，种子 42 与 43。
+README.md 偏离 4：配置里 mixed / protein 的 --tokens 为 4B，text 为 2B（非原计划的 6–10B）。
+config.json 里 --tokens：mixed/protein 为 4e9，text 为 2e9。
+
+pre_mixed: planned --tokens 4000000000，planned_steps 61036，实际 steps 61036，有效 token 3442355960，seed 42
+pre_protein: planned --tokens 4000000000，planned_steps 61036，实际 steps 61036，有效 token 2853079667，seed 42
+pre_text: planned --tokens 2000000000，planned_steps 30518，实际 steps 30518，有效 token 2015652864，seed 42
+
+train_mlm.py 的 tokens_seen 只计非 PAD，所以有效 token 低于名义 4B。
+metrics.jsonl / summary.json 只记录总有效 token，没有把混合臂拆成蛋白 token 与文本 token。
+原先写下的「混合臂蛋白部分约 15–17 亿」和「约 1.9 倍」无法从 results/ 复核。
+
+=== foldgpu 留出集 lDDT-1Å ===
+ft_mixed: 0.2617 [0.246, 0.278]  n=200
+ft_protein: 0.2628 [0.247, 0.279]  n=200
+两个 95% CI 几乎完全重叠。PREREG 的 Q2 判据是差值 CI 不含 0；本次没有计算差值 CI。
+CI 重叠只能说明未检出差异，不能推出两种预训练效果相同。

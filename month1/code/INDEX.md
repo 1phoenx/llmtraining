@@ -15,6 +15,7 @@
 | 生成 | `../../.venv/bin/python generate.py --data data/input.txt --ckpt ../experiment/baseline/model.pt --causal yes` |
 | 未来信息检查 | `../../.venv/bin/python check_future_leak.py --data data/input.txt --ckpt <model.pt> --causal yes --out <future_check.json>` |
 | 看一条样本 / 看形状 | `inspect_batch.py`、`trace_shapes.py`（只读） |
+| 考核后补充检查 | `../checks/self_check.py`（形状、因果遮罩、梯度各阶段）；说明见 `../checks/给TA的Month1考核更正说明.md` |
 | 重画结构图 | `make_architecture.py` → `architecture.png`；`make_mlp_diagram.py` → `mlp.png` |
 
 `train.py` 一次运行写出 `config.json`、`loss.csv`、`loss.png`、`sample.txt`、`model.pt`；`validate.py` 加载 checkpoint 复算并写 `validate.json`。
@@ -51,7 +52,7 @@
 - 原来：词表是 `sorted(set(训练集))`，65 个字符，id 是排序后的下标；验证集出现训练集没有的字符就报错。
 - 现在：`tokenizer.py` 的 `ByteTokenizer`，id 就是字节值 0..255，词表固定 256，不依赖数据。
 - 连带影响：token embedding 从 65×64 变成 256×128；损失单位从 nats/字符 变成 nats/字节，和旧模型的数值不能直接比；随机初始化的损失从约 ln 65 = 4.17 变成约 ln 256 = 5.55（基线第 0 步实测 5.5814）。
-- 这处改动没有单独的"预期 → 检查"记录。旧的 2 层模型记录（含原来的 `--no-causal` 修改说明）已删除，仍在远端分支 `origin/cursor/add-month1-materials-d455`；开关本身还在 `train.py`，新模型没有跑过关掉掩码的对照。
+- 这处改动没有单独的"预期 → 检查"记录。旧的 2 层模型记录（含原来的 `--no-causal` 修改说明）已删除，仍在远端分支 `origin/cursor/add-month1-materials-d455`；开关本身还在 `train.py`，新模型没有跑过关掉掩码的对照。补充：`../checks/causal_check.py` 在未训练的字节级模型上比较了关遮罩和“只有 block0 无遮罩”的前向结果，这是前向检查，不是训练对照。
 
 ## 一次对照实验
 
