@@ -1,0 +1,24 @@
+模型: 未训练 (seed 42)
+config: WIDTH(隐藏维 C) = 128, VOCAB_SIZE(词表 V) = 256, CONTEXT(T) = 256, BATCH(B) = 32
+
+阶段                    形状                说明
+输入 x (token id)       (32, 256)         (B, T)：每个位置是一个字节 id，0..255
+embedding 输出          (32, 256, 128)    (B, T, C)：最后一维是隐藏维 C=128
+block0 输出             (32, 256, 128)    (B, T, C)：block 不改变形状
+block1 输出             (32, 256, 128)    (B, T, C)：block 不改变形状
+block2 输出             (32, 256, 128)    (B, T, C)：block 不改变形状
+block3 输出             (32, 256, 128)    (B, T, C)：block 不改变形状
+final norm 输出         (32, 256, 128)    (B, T, C)：仍是隐藏维 128
+LM head 输出 logits     (32, 256, 256)    (B, T, V)：最后一维是词表 V=256，每个位置对 256 个字节各打一个分
+model(x)              (32, 256, 256)    (B, T, V)
+
+head.weight 形状 (256, 128) = (V, C) = (256, 128)：把 128 维隐藏向量映射到 256 个词表分数
+head.weight 与 embedding.tokens.weight 是同一张量: True
+embedding.tokens.weight 形状 (256, 128) = (V, C)
+
+logits 展平后送入交叉熵:
+  logits.flatten(0,1) (8192, 256) = (B*T, V)，y.flatten() (8192,)
+  loss 是标量，形状 ()，值 5.5742；随机猜测参考 ln(V) = 5.5452
+
+结论: 考核时说的最终输出 (32, 256, 128) 是 LM head 之前的隐藏状态形状；
+      最终输出 logits 是 (32, 256, 256)，最后一维 256 代表词表中 256 个字节各自的分数。

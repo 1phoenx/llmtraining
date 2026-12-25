@@ -1,0 +1,87 @@
+模型: 未训练 (seed 42)；观察参数: blocks.0.attention.in_proj_weight，形状 (384, 128)
+优化器 AdamW，本脚本未套用 warmup，lr 保持初始值 0.0008（峰值 LR=0.0008），裁剪阈值 1.0
+
+========== 第 1 步（模型刚初始化，还没有梯度） ==========
+[开始前]
+  blocks.0.attention.in_proj_weight.grad is None: True | 该参数梯度范数: — | 全局梯度范数: —（所有参数 .grad 都是 None）
+  该参数值: 范数 4.441075 | 第 0 个元素 -0.00371607
+
+[zero_grad 之后]
+  blocks.0.attention.in_proj_weight.grad is None: True | 该参数梯度范数: — | 全局梯度范数: —（所有参数 .grad 都是 None）
+  该参数值: 范数 4.441075 | 第 0 个元素 -0.00371607
+
+前向 loss = 5.5806 | loss.requires_grad = True | loss.grad_fn = NllLossBackward0
+[backward 之后]
+  blocks.0.attention.in_proj_weight.grad is None: False | 该参数梯度范数: 0.346152 | 全局梯度范数: 2.943824
+  该参数值: 范数 4.441075 | 第 0 个元素 -0.00371607
+
+  backward 是否改变了参数: False
+
+[裁剪之后（clip_grad_norm_ 返回裁剪前的全局范数 2.943824）]
+  blocks.0.attention.in_proj_weight.grad is None: False | 该参数梯度范数: 0.117586 | 全局梯度范数: 1.000000
+  该参数值: 范数 4.441075 | 第 0 个元素 -0.00371607
+
+  裁剪是否改变了参数: False
+
+[optimizer.step 之后]
+  blocks.0.attention.in_proj_weight.grad is None: False | 该参数梯度范数: 0.117586 | 全局梯度范数: 1.000000
+  该参数值: 范数 4.443968 | 第 0 个元素 -0.00291667
+
+  step 是否改变了参数: True | step 是否改变了 .grad: False
+
+========== 第 2 步（上一步留下的梯度还在） ==========
+[zero_grad 之前（= 上一步 step 之后）]
+  blocks.0.attention.in_proj_weight.grad is None: False | 该参数梯度范数: 0.117586 | 全局梯度范数: 1.000000
+  该参数值: 范数 4.443968 | 第 0 个元素 -0.00291667
+
+[zero_grad 之后（set_to_none=True，所以 .grad 变成 None，而不是填 0）]
+  blocks.0.attention.in_proj_weight.grad is None: True | 该参数梯度范数: — | 全局梯度范数: —（所有参数 .grad 都是 None）
+  该参数值: 范数 4.443968 | 第 0 个元素 -0.00291667
+
+前向 loss = 5.1426
+[backward 之后]
+  blocks.0.attention.in_proj_weight.grad is None: False | 该参数梯度范数: 0.110295 | 全局梯度范数: 2.417716
+  该参数值: 范数 4.443968 | 第 0 个元素 -0.00291667
+
+[裁剪之后（裁剪前全局范数 2.417716）]
+  blocks.0.attention.in_proj_weight.grad is None: False | 该参数梯度范数: 0.045619 | 全局梯度范数: 1.000000
+  该参数值: 范数 4.443968 | 第 0 个元素 -0.00291667
+
+[optimizer.step 之后]
+  blocks.0.attention.in_proj_weight.grad is None: False | 该参数梯度范数: 0.045619 | 全局梯度范数: 1.000000
+  该参数值: 范数 4.449140 | 第 0 个元素 -0.00230527
+
+========== 对照 1：如果忘记 zero_grad，梯度会累加（同一个 batch 连做两次 backward） ==========
+（此对照切到 eval 模式关闭 dropout，否则两次前向的随机 dropout 不同，梯度不会正好翻倍）
+[同一 batch 第 1 次 backward]
+  blocks.0.attention.in_proj_weight.grad is None: False | 该参数梯度范数: 0.041685 | 全局梯度范数: 2.351375
+  该参数值: 范数 4.449140 | 第 0 个元素 -0.00230527
+
+[不清零，同一 batch 第 2 次 backward]
+  blocks.0.attention.in_proj_weight.grad is None: False | 该参数梯度范数: 0.083371 | 全局梯度范数: 4.702749
+  该参数值: 范数 4.449140 | 第 0 个元素 -0.00230527
+
+  第 2 次之后的梯度 == 第 1 次梯度的 2 倍: True
+
+[先 zero_grad，同一 batch 再 backward（回到一次梯度）]
+  blocks.0.attention.in_proj_weight.grad is None: False | 该参数梯度范数: 0.041685 | 全局梯度范数: 2.351375
+  该参数值: 范数 4.449140 | 第 0 个元素 -0.00230527
+
+========== 对照 2：torch.no_grad() 关闭梯度记录 ==========
+torch.no_grad() 下前向 loss = 4.9670 | loss.requires_grad = False | loss.grad_fn = None
+  对它调用 backward 报错: element 0 of tensors does not require grad and does not have a grad_fn
+[no_grad 前向之后（没有新梯度）]
+  blocks.0.attention.in_proj_weight.grad is None: True | 该参数梯度范数: — | 全局梯度范数: —（所有参数 .grad 都是 None）
+  该参数值: 范数 4.449140 | 第 0 个元素 -0.00230527
+
+另一种关闭方式 loss.detach(): requires_grad = False
+
+========== 对照 3：验证 / 生成不记录梯度，也不更新参数 ==========
+validate.evaluate 源码含 @torch.no_grad(): True
+generate.generate 源码含 @torch.no_grad(): True
+evaluate 返回 train 4.9213 / val 4.9323（未训练模型，仅 2 步更新后）
+evaluate 之后所有参数是否保持不变: True
+[evaluate 之后]
+  blocks.0.attention.in_proj_weight.grad is None: True | 该参数梯度范数: — | 全局梯度范数: —（所有参数 .grad 都是 None）
+  该参数值: 范数 4.449140 | 第 0 个元素 -0.00230527
+
